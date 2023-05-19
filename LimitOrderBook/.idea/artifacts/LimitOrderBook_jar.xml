@@ -1,0 +1,9 @@
+<component name="ArtifactManager">
+  <artifact type="jar" build-on-make="true" name="LimitOrderBook:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/LimitOrderBook_jar</output-path>
+    <root id="archive" name="LimitOrderBook.jar">
+      <element id="module-output" name="LimitOrderBook" />
+      <element id="file-copy" path="$PROJECT_DIR$/LimitOrderBook.iml" />
+    </root>
+  </artifact>
+</component>
