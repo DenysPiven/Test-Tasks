@@ -1,3 +1,54 @@
+## ThetaRay
+
+#### Try to find and fix all the issues and optimize this method. Java 8+
+
+```java
+public ArrayList<Operation> Process(LinkedList<Customer> customers, Optional<Integer> factorOptional) {
+
+  if (customers.size() > 0) {
+    ArrayList<Operation> result = new ArrayList<>();
+    for (Customer customer : customers) {
+      Integer factor = customers.size() * factorOptional.get();
+      Operation operation = new Operation(customer, factor);
+    }
+    return result;
+  } else return null;
+}
+```
+<details><summary>Відповіді</summary>
+
+```java
+public List<Operation> process(List<Customer> customers, int factorOptional) {
+
+    if (customers == null) {
+        throw new IllegalArgumentException("Customers list cannot be null");
+    }
+
+    int factor = customers.size() * factorOptional;
+    return customers.stream()
+            .map(c -> new Operation(c, factor))
+            .collect(Collectors.toList());
+}
+```
+
+1. Перевірка на null: Було додано перевірку, чи дорівнює список `customers` значенню `null`. Якщо це так, то викидається виняток `IllegalArgumentException`. Це допомагає уникнути `NullPointerException`.
+
+2. Використання Java Stream API: Список `customers` перетворюється в список операцій за допомогою Java Stream API. Кожна операція створюється шляхом застосування лямбда-виразу до кожного елемента в списку `customers`.
+
+3. Обчислення фактора: Фактор вираховується як добуток розміру списку `customers` та `factorOptional`. Це значення потім використовується для створення нових об'єктів `Operation`.
+
+</details>
+
+#### Які патерни проектування знаєте?
+
+#### Для чого використовують інтерфейси (Cloneable, Serializable)?
+
+#### Чим відрізняється інтерфейс від абстрактного класу?
+
+#### Які ви знаєте бібліотеки для створення бінів за патерном Proxy?
+
+#### Які ви знаєте скоупи бінів?
+
 ## NewGMedia
 
 #### Що таке ACID?
