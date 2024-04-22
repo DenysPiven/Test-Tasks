@@ -1,72 +1,55 @@
 import java.io.*;
-import java.util.*;
 
 public class ABMatcher {
     public static void main(String[] args) {
         try {
-            File inputFile = new File("input.txt");
-            File outputFile = new File("output.txt");
+            BufferedReader reader = new BufferedReader(new FileReader("input.txt"));
+            BufferedWriter writer = new BufferedWriter(new FileWriter("output.txt"));
 
-            Scanner scanner = new Scanner(inputFile);
-            BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile));
+            String[] firstLine = reader.readLine().split(" ");
+            int n = Integer.parseInt(firstLine[0]);
+            int q = Integer.parseInt(firstLine[1]);
 
-            // Reading the first line to get n and q
-            int n = scanner.nextInt();
-            int q = scanner.nextInt();
-            scanner.nextLine();
+            String S = reader.readLine();
 
-            // Reading the string S
-            String S = scanner.nextLine();
+            int[] prefixA = new int[n + 1];
+            int[] prefixB = new int[n + 1];
 
-            while (q-- > 0) {
-                int l = scanner.nextInt() - 1; // Convert to zero-based index
-                int r = scanner.nextInt() - 1;
-                int k = scanner.nextInt() - 1;
-
-                // Validating l, r, and k
-                if (l < 0 || l >= n || r < 0 || r >= n || k < 0 || k > (r - l)) {
-                    writer.write("-1");
-                    writer.newLine();
-                    continue;
-                }
-
-                String sub = S.substring(l, r + 1);
-                if (k >= sub.length()) {
-                    writer.write("-1");
-                    writer.newLine();
-                    continue;
-                }
-
-                char target = sub.charAt(k);
-                int targetCount = 0;
-
-                // Count the occurrence of target character at k
-                for (int i = 0; i <= k; i++) {
-                    if (sub.charAt(i) == target) {
-                        targetCount++;
-                    }
-                }
-
-                char opposite = target == 'A' ? 'B' : 'A';
-                int oppositeCount = 0;
-                int resultIndex = -1;
-
-                // Find the targetCount-th occurrence of opposite character
-                for (int i = 0; i < sub.length(); i++) {
-                    if (sub.charAt(i) == opposite) {
-                        oppositeCount++;
-                        if (oppositeCount == targetCount) {
-                            resultIndex = i + 1; // Convert back to one-based index
-                            break;
-                        }
-                    }
-                }
-
-                writer.write(resultIndex == -1 ? "-1" : String.valueOf(resultIndex));
-                writer.newLine();
+            for (int i = 0; i < n; i++) {
+                prefixA[i + 1] = prefixA[i] + (S.charAt(i) == 'A' ? 1 : 0);
+                prefixB[i + 1] = prefixB[i] + (S.charAt(i) == 'B' ? 1 : 0);
             }
 
-            scanner.close();
+            for (int i = 0; i < q; i++) {
+                String[] query = reader.readLine().split(" ");
+                int l = Integer.parseInt(query[0]) - 1;
+                int r = Integer.parseInt(query[1]) - 1;
+                int k = Integer.parseInt(query[2]) - 1;
+
+                if (l < 0 || l >= n || r < 0 || r >= n || k < 0 || k > (r - l)) {
+                    writer.write("-1\n");
+                    continue;
+                }
+
+                int targetPos = l + k;
+                char targetChar = S.charAt(targetPos);
+                int[] prefixTarget = targetChar == 'A' ? prefixA : prefixB;
+                int[] prefixOpposite = targetChar == 'A' ? prefixB : prefixA;
+
+                int targetCount = prefixTarget[targetPos + 1] - prefixTarget[l];
+
+                int resultIndex = -1;
+                for (int j = l; j <= r; j++) {
+                    if (prefixOpposite[j + 1] - prefixOpposite[l] == targetCount) {
+                        resultIndex = j - l + 1;  // Relative to the substring
+                        break;
+                    }
+                }
+
+                writer.write(resultIndex == -1 ? "-1\n" : resultIndex + "\n");
+            }
+
+            reader.close();
             writer.close();
         } catch (IOException e) {
             e.printStackTrace();
