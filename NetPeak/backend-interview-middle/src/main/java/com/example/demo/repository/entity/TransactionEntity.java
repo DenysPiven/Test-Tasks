@@ -5,6 +5,7 @@ import com.example.demo.model.TransactionStatus;
 import com.example.demo.model.TransactionType;
 import com.example.demo.repository.converter.TransactionStatusConverter;
 import com.example.demo.repository.converter.TransactionTypeConverter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
@@ -13,12 +14,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.NonNull;
-import lombok.ToString;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -53,8 +49,9 @@ public class TransactionEntity implements Transaction {
     private TransactionType type;
 
     @Getter
+    @Setter
     @Convert(converter = TransactionStatusConverter.class)
-    @Column(name = "status", nullable = false, updatable = false)
+    @Column(name = "status", nullable = false)
     private TransactionStatus status;
 
     @Getter
@@ -71,11 +68,13 @@ public class TransactionEntity implements Transaction {
 
     @Getter
     @CreationTimestamp
+    @JsonIgnore
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @Getter
     @UpdateTimestamp
+    @JsonIgnore
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 

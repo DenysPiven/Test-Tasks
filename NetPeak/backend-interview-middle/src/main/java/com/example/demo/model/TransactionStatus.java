@@ -2,13 +2,18 @@ package com.example.demo.model;
 
 public enum TransactionStatus {
 
-    NEW,
-    PROCESSING,
-    SUCCESS,
-    ERROR,
-    ;
+    NEW(false),
+    PROCESSING(false),
+    SUCCESS(true),
+    ERROR(true);
+
+    private final boolean isFinal;
+
+    TransactionStatus(boolean isFinal) {
+        this.isFinal = isFinal;
+    }
 
     public boolean isFinal() {
-        return this == SUCCESS || this == ERROR;
+        return isFinal;
     }
 }

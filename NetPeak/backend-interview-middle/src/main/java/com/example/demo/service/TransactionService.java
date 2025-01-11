@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import com.example.demo.model.Transaction;
+import com.example.demo.model.TransactionStatus;
 import com.example.demo.model.TransactionType;
 
 import java.math.BigDecimal;
@@ -10,9 +11,7 @@ public interface TransactionService {
 
     Transaction create(TransactionType type, String reference, BigDecimal amount, String currency);
 
-    Transaction toSuccess(long id);
-
-    Transaction toError(long id);
+    Transaction updateStatus(long id, TransactionStatus newStatus);
 
     Optional<Transaction> find(long id);
 

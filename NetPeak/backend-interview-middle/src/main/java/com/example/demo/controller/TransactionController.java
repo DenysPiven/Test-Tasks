@@ -2,24 +2,22 @@ package com.example.demo.controller;
 
 import com.example.demo.dto.TransactionCreateRequestDTO;
 import com.example.demo.dto.TransactionCreateResponseDTO;
+import com.example.demo.dto.TransactionStatusUpdateRequestDTO;
+import com.example.demo.dto.TransactionStatusUpdateResponseDTO;
 import com.example.demo.service.TransactionService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-@Slf4j
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/v1/transaction")
+@RequiredArgsConstructor
 public class TransactionController {
 
     private final TransactionService transactionService;
 
     @PostMapping
-    public TransactionCreateResponseDTO create(@RequestBody final TransactionCreateRequestDTO dto) {
+    public TransactionCreateResponseDTO create(@RequestBody @Valid TransactionCreateRequestDTO dto) {
         var transaction = transactionService.create(
                 dto.getType(),
                 dto.getReference(),
@@ -29,4 +27,14 @@ public class TransactionController {
 
         return new TransactionCreateResponseDTO(transaction.getId());
     }
+
+    @PutMapping("/{id}/status")
+    public TransactionStatusUpdateResponseDTO updateStatus(
+            @PathVariable long id,
+            @RequestBody @Valid TransactionStatusUpdateRequestDTO dto
+    ) {
+        var transaction = transactionService.updateStatus(id, dto.getStatus());
+        return new TransactionStatusUpdateResponseDTO(transaction.getId(), transaction.getStatus());
+    }
+
 }
