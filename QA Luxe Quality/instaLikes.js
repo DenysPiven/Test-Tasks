@@ -1,11 +1,11 @@
 const assert = require('assert')
 const { url } = require('inspector')
 
+const LOGIN = 'YOUR_LOGIN';
+const PASSWORD = 'YOUR_PASSWORD';
+
 describe('webdriver.io page', () => {
     xit('should like all photos on instapage', () => {
-        let yourLogin = 'YOUR_LOGIN';
-        let yourPassword = 'YOUR_PASSWORD';
-        
         let targetPage = 'yulia.nik_';
         let countPhoto = 100;
 
@@ -13,8 +13,8 @@ describe('webdriver.io page', () => {
         let login = $('[name="username"]');
         let password = $('[name="password"]');
 
-        login.setValue(yourLogin);
-        password.setValue(yourPassword);
+        login.setValue(LOGIN);
+        password.setValue(PASSWORD);
 
         let enterButton = $('[type="submit"]');
         enterButton.click(); 
